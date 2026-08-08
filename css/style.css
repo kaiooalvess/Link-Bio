@@ -1,0 +1,174 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --text-color: #fafafa;
+    --main-border: 1px solid #fafafa80;
+    --main-bg: linear-gradient(#fafafa20, #fafafa80);
+    --link-bg: #2b2b2b80;
+    --link-bg-hover: #2b2b2b;
+    --link-text: #fafafa;
+    --link-border: 1px solid #fafafa80;
+    --bg-image: url(../assets/tema\ escuro.jpg);
+}
+
+body.light {
+    --text-color: #010101;
+    --main-border: 1px solid #201a1a80;
+    --main-bg: linear-gradient(#fafafa20, #0f0d0d80);
+    --link-bg: #18181880;
+    --link-bg-hover: #2b2b2b;
+    --link-text: #0f0e0e;
+    --link-border: 1px solid #13131380;
+    --bg-image: url(../assets/tema\ claro.jpg);
+}
+
+body {
+    width: 100%;
+    height: 100dvh;
+    background-image: var(--bg-image);
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-color);
+    background-position: relative;
+}
+
+main {
+    width: 300px;
+    padding: 1rem;
+    background-image: var(--main-bg);
+    border-radius: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    position: relative;
+    backdrop-filter: blur(8px);
+
+    h1 {
+        margin-top: 60px;
+        text-align: center;
+        font-family: "Inter", sans-serif;
+        color: var(--text-color);
+    }
+
+    p {
+        color: var(--text-color);
+    }
+
+    .foto {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        border: solid 3px white;
+
+        .frente,
+        .verso {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            border-radius: 50%;
+            overflow: hidden;
+            backface-visibility: hidden;
+            transition: 300ms ease;
+
+            img {
+                width: 100%;
+                display: block;
+            }
+        }
+
+        .frente {
+            z-index: 2;
+        }
+
+        &:hover {
+            .frente {
+                transform: rotateY(180deg);
+            }
+
+            .verso {
+                transform: rotateY(360deg);
+            }
+        }
+    }
+
+    ul {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: .5rem;
+
+
+        li {
+            list-style-type: none;
+
+            a {
+                width: 100%;
+                height: 2rem;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                border: var(--link-border);
+                border-radius: 0.5rem;
+                background-color: var(--link-bg);
+                color: var(--link-text);
+                text-decoration: none;
+                transition: 1s;
+
+                &:hover {
+                    background-color: var(--link-bg-hover);
+                    transform: scale(1.1);
+                }
+            }
+        }
+    }
+}
+
+.modo {
+    width: 3rem;
+    height: 1.5rem;
+    background-color: var(--link-bg);
+    border: var(--main-border);
+    border-radius: 1rem;
+    position: relative;
+
+    input {
+        display: none;
+    }
+
+    .botao {
+        width: 1.5rem;
+        height: 1.375rem;
+        border-radius: 50%;
+        background-color: var(--text-color);
+        position: absolute;
+        top: 0;
+        left: 0;
+        transition: 300ms;
+        cursor: pointer;
+    }
+
+    input:checked+.botao {
+        transform: translateX(1.5rem)
+    }
+}
+
+/*
+1rem =  16px
+.5rem =  8px
+.25rem = 4px
+.125rem = 2px
+*/
